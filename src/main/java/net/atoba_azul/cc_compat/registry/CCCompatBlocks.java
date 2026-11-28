@@ -307,7 +307,26 @@ public class CCCompatBlocks {
             ingotBlock("botania:gaia_ingot"),
             ingotBlock("botania:manasteel_ingot", "botania:manasteel_block"),
             ingotBlock("botania:elementium_ingot", "botania:elementium_block"),
-            ingotBlock("botania:terrasteel_ingot" , "botania:terrasteel_block")
+            ingotBlock("botania:terrasteel_ingot" , "botania:terrasteel_block"),
+
+            //curiosities
+            ingotBlock("curiosities:nickel_ingot", "curiosities:nickel_block"),
+            ingotBlock("curiosities:aluminum_ingot", "curiosities:aluminum_block"),
+            ingotBlock("curiosities:invar_ingot", "curiosities:invar_block"),
+
+            //create deco
+            ingotBlock("createdeco:industrial_iron_ingot", "create:industrial_iron_block"),
+
+            //legendary monuments
+            ingotBlock("legendarymonuments:rock_golem_ingot", "legendarymonuments:rock_golem_block"),
+            ingotBlock("legendarymonuments:steel_golem_ingot", "legendarymonuments:steel_golem_block"),
+            ingotBlock("legendarymonuments:dragon_golem_ingot", "legendarymonuments:dragon_golem_block"),
+            ingotBlock("legendarymonuments:ice_golem_ingot", "legendarymonuments:ice_golem_block"),
+            ingotBlock("legendarymonuments:electric_golem_ingot", "legendarymonuments:electric_golem_block"),
+            ingotBlock("legendarymonuments:origin_ingot", "legendarymonuments:origin_block"),
+
+            //malum: arma
+            ingotBlock("malumarma:runic_alloy_ingot", "malumarma:block_of_runic_alloy")
     );
 
 
