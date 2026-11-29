@@ -175,18 +175,20 @@ public class CCCompatDynamicResources {
                     modelsLoc.forEach((test) -> {
                         String modelId = test.split("ingot_")[1];
 
-                        JsonObject modelJson = new JsonObject();
-                        modelJson.addProperty("parent", test);
+                        if (!sink.alreadyHasAssetAtLocation(manager, ResourceLocation.fromNamespaceAndPath(MOD_ID, ingot.getId().getPath() + "_" + modelId))) {
 
-                        JsonObject textures = new JsonObject();
-                        textures.addProperty("ingot", blockTexture.toString());
+                            JsonObject modelJson = new JsonObject();
+                            modelJson.addProperty("parent", test);
 
-                        modelJson.add("textures", textures);
+                            JsonObject textures = new JsonObject();
+                            textures.addProperty("ingot", blockTexture.toString());
+
+                            modelJson.add("textures", textures);
 
 
-                        sink.addBlockModel(ResourceLocation.fromNamespaceAndPath(MOD_ID, ingot.getId().getPath() + "_" + modelId), modelJson);
+                            sink.addBlockModel(ResourceLocation.fromNamespaceAndPath(MOD_ID, ingot.getId().getPath() + "_" + modelId), modelJson);
+                        }
                     });
-
 
                     sink.addBlockState(ResourceLocation.fromNamespaceAndPath(MOD_ID, ingot.getId().getPath()), newBlockState);
                 });
