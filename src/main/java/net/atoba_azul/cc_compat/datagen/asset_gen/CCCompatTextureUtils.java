@@ -13,13 +13,12 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.io.IOException;
 
-public class ModTextureUtils {
+public class CCCompatTextureUtils {
     public static TextureImage generateIngotTextures(ResourceManager manager, RegistryObject<Block> item) throws IOException {
 
         TextureImage ingotBase = TextureImage.open(manager, new ResourceLocation("caverns_and_chasms", "block/gold_ingot"));
 
         try {
-
             return TextureImage.open(manager, new ResourceLocation("cc_compat", "block/" + item.getId().getPath()));
         } catch (Exception e) {
             CCCompat.LOGGER.debug("Could not find pre-packaged texture for {}", item.getId().toString());
@@ -37,7 +36,7 @@ public class ModTextureUtils {
             TextureImage ingotItemTexture = TextureImage.open(manager, ingotItemTextureLocation);
 
             Respriter respriter = Respriter.of(ingotBase);
-            Palette ingotPallete = ModPallete.modifyPallete(ingotItemTexture);
+            Palette ingotPallete = CCCompatPaletteEditor.modifyPalette(ingotItemTexture);
 
             return respriter.recolor(ingotPallete);
         }

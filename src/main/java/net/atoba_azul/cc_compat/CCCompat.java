@@ -3,8 +3,7 @@ package net.atoba_azul.cc_compat;
 import com.mojang.logging.LogUtils;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotLayer;
-import net.atoba_azul.cc_compat.common.data.OptionalLootItem;
-import net.atoba_azul.cc_compat.datagen.asset_gen.ModDynamicResources;
+import net.atoba_azul.cc_compat.datagen.asset_gen.CCCompatDynamicResources;
 import net.atoba_azul.cc_compat.registries.CCCompatBlockSubRegistryHelper;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.minecraft.core.registries.Registries;
@@ -37,12 +36,7 @@ public class CCCompat
     public static final String MOD_ID = "cc_compat";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    private static final DeferredRegister<LootPoolEntryType> POOL_ENTRY_TYPES = DeferredRegister.create(Registries.LOOT_POOL_ENTRY_TYPE, MOD_ID);
     public static final RegistryHelper REGISTRY_HELPER = RegistryHelper.create(MOD_ID, helper -> helper.putSubHelper(ForgeRegistries.BLOCKS, new CCCompatBlockSubRegistryHelper(helper)));
-    public static final RegistryObject<LootPoolEntryType> OPTIONAL_LOOT_ITEM = POOL_ENTRY_TYPES.register(
-            "optional_item",
-            () -> new LootPoolEntryType(new OptionalLootItem.Serializer())
-    );
 
     public CCCompat()
     {
@@ -57,12 +51,12 @@ public class CCCompat
         MinecraftForge.EVENT_BUS.register(this);
 
         if (PlatHelper.getPhysicalSide().isClient()) {
-            ModDynamicResources.init_client();
+            CCCompatDynamicResources.init_client();
         }
+        CCCompatDynamicResources.init_server();
 
         // Register the subregistry helper
         REGISTRY_HELPER.register(bus);
-        POOL_ENTRY_TYPES.register(bus);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event)

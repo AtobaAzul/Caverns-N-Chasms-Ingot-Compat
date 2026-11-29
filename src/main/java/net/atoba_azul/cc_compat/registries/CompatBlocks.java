@@ -326,8 +326,74 @@ public class CompatBlocks {
             ingotBlock("botania:gaia_ingot"),
             ingotBlock("botania:manasteel_ingot", "botania:manasteel_block"),
             ingotBlock("botania:elementium_ingot", "botania:elementium_block"),
-            ingotBlock("botania:terrasteel_ingot" , "botania:terrasteel_block")
-    );
+            ingotBlock("botania:terrasteel_ingot" , "botania:terrasteel_block"),
+
+            //Ancient elements
+            ingotBlock("ancient_elements:aetherium_ingot", "ancient_elements:block_of_aetherium"),
+            ingotBlock("ancient_elements:frost_ingot", "ancient_elements:block_of_frost"),
+            ingotBlock("ancient_elements:meteorite_ingot", "ancient_elements:block_of_meteorite"),
+            ingotBlock("ancient_elements:void_steel_ingot", "ancient_elements:block_of_void_steel"),
+            ingotBlock("ancient_elements:abyssal_ingot", "ancient_elements:block_of_abyssal"),
+            ingotBlock("ancient_elements:ancient_metal_ingot", "ancient_elements:block_of_ancient_metal"),
+            ingotBlock("ancient_elements:ender_steel_ingot", "ancient_elements:block_of_ender_steel"),
+            ingotBlock("ancient_elements:nether_steel_ingot", "ancient_elements:block_of_nether_steel"),
+            ingotBlock("ancient_elements:titanium_ingot", "ancient_elements:block_of_titanium"),
+            ingotBlock("ancient_elements:jungle_steel_ingot", "ancient_elements:block_of_jungle_steel"),
+            ingotBlock("ancient_elements:palladium_ingot", "ancient_elements:block_of_palladium"),
+            ingotBlock("ancient_elements:steel_ingot", "ancient_elements:block_of_steel"),
+            ingotBlock("ancient_elements:lead_ingot", "ancient_elements:block_of_lead"),
+            ingotBlock("ancient_elements:tin_ingot", "ancient_elements:block_of_tin"),
+            ingotBlock("ancient_elements:galactrium_ingot", "ancient_elements:block_of_galactrium"),
+            ingotBlock("ancient_elements:hellstone_ingot", "ancient_elements:block_of_hellstone"),
+            ingotBlock("ancient_elements:endrium_ingot", "ancient_elements:block_of_endrium"),
+            ingotBlock("ancient_elements:celestium_ingot", "ancient_elements:block_of_celestium"),
+            ingotBlock("ancient_elements:spectrillium_ingot", "ancient_elements:block_of_spectrillium"),
+            ingotBlock("ancient_elements:elementinium_ingot", "ancient_elements:block_of_elementinium"),
+            ingotBlock("ancient_elements:infernal_ingot", "ancient_elements:block_of_infernal"),
+
+            //vintageimprovements
+            ingotBlock("vintageimprovements:vanadium_ingot", "vintageimprovements:vanadium_block"),
+
+            //endless heart
+            ingotBlock("endless_heart:echorite_ingot", "endless_heart:echorite_block"),
+
+            //arthys ebonite
+            ingotBlock("arthys_ebonite:ebonite_ingot"),
+
+            //blood magic
+            ingotBlock("bloodmagic:ingot_hellforged", "bloodmagic:dungeon_metal"),
+
+            //bygone nether
+            ingotBlock("bygonenether:netherite_scrap_ingot", "minecraft:ancient_debris"),
+
+            //condiments
+            ingotBlock("condiments:blackened_iron_ingot", "condiments:blackened_iron_block"),
+
+            //enlightend
+            ingotBlock("enlightened_end:bismuth_ingot", "enlightened_end:bismuth_block"),
+            ingotBlock("enlightened_end:adamantite_ingot", "enlightened_end:adamantite_block"),
+
+            //ice and fire
+            ingotBlock("iceandfire:silver_ingot", "iceandfire:silver_block"),
+            ingotBlock("iceandfire:dragonsteel_fire_ingot", "iceandfire:dragonsteel_fire_block"),
+            ingotBlock("iceandfire:dragonsteel_ice_ingot", "iceandfire:dragonsteel_ice_block"),
+            ingotBlock("iceandfire:dragonsteel_lightning_ingot", "iceandfire:dragonsteel_lightning_block"),
+            ingotBlock("iceandfire:ghost_ingot"),
+
+            //unusual end
+            ingotBlock("unusualend:pearlescent_ingot", "unusualend:pearlescent_block"),
+
+            //TO's
+            ingotBlock("travel_optics:tectonic_ingot"),
+            ingotBlock("travel_optics:abyssal_spellweave_ingot"),
+            ingotBlock("travel_optics:pyro_spellweave_ingot"),
+            ingotBlock("travel_optics:verdant_spellweave_ingot"),
+            ingotBlock("travel_optics:void_spellweave_ingot"),
+
+            //piglin ruins
+            ingotBlock("piglin_ruins:ashen_brick", "piglin_ruins:ashen_bricks")
+
+            );
 
 
     static RegistryObject<Block> ingotBlock(String ingotItem, String ingotBlock) {
