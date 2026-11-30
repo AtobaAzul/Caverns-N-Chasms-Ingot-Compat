@@ -175,7 +175,7 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     //moonlight
-    implementation fg.deobf("curse.maven:selene-499980:7431825")
+    implementation fg.deobf("curse.maven:selene-499980:9493250")
 
     //caverns n chasms
     implementation fg.deobf("curse.maven:blueprint-382216:6408581")
@@ -218,16 +218,6 @@ dependencies {
     //create addition
     implementation fg.deobf("curse.maven:createaddition-439890:6901922")
 
-    //BiC
-    implementation fg.deobf("curse.maven:born-in-chaos-686437:6833957")
-
-    //samurai
-    implementation fg.deobf("curse.maven:azurelib-817423:7084470")
-    implementation fg.deobf("curse.maven:samurai-dynasty-848381:6363277")
-
-    //gobber
-    implementation fg.deobf("curse.maven:gobber-301700:5329818")
-
     //malum
     implementation fg.deobf("curse.maven:lodestone-616457:6213794")
     implementation fg.deobf("curse.maven:malum-484064:6646111")
@@ -238,105 +228,6 @@ dependencies {
     //scguns
     implementation fg.deobf("curse.maven:framework-549225:6531428")
     implementation fg.deobf("curse.maven:scorched-guns-802940:7144233")
-
-    //SH
-    implementation fg.deobf("curse.maven:sculk-horde-501766:7105232")
-
-    //cataclysm
-    implementation fg.deobf("curse.maven:lionfish-api-1001614:5922047")
-    implementation fg.deobf("curse.maven:citadel-331936:6702068")
-    implementation fg.deobf("curse.maven:lendercataclysm-551586:6906993")
-
-    //thermal
-    implementation fg.deobf("curse.maven:cofh-core-69162:5374122")
-    implementation fg.deobf("curse.maven:thermal-foundation-222880:5443583")
-    implementation fg.deobf("curse.maven:thermal-expansion-69163:5372749")
-    implementation fg.deobf("curse.maven:thermal-integration-626708:5374210")
-
-    //metalworks
-    implementation fg.deobf("curse.maven:voxel-core-1345607:7168200")
-    implementation fg.deobf("curse.maven:metal-works-956564:7168242")
-
-    //oreganized
-    implementation fg.deobf("curse.maven:oreganized-769203:7182747")
-
-    //ad astra
-    implementation fg.deobf("curse.maven:botarium-704113:5486070")
-    implementation fg.deobf("curse.maven:resourceful-lib-570073:5659871")
-    implementation fg.deobf("curse.maven:resourceful-config-714059:6231176")
-    implementation fg.deobf("curse.maven:ad-astra-635042:6262032")
-
-    //mekanism
-    implementation fg.deobf("curse.maven:mekanism-268560:6552911")
-
-    //extra shiny - except cursemaven is being annoying.
-    //implementation fg.deobf("curse.maven:extra-shiny-1403464:7326855")
-
-    // alexs caves
-    implementation fg.deobf("curse.maven:alexs-caves-924854:5848216")
-
-    //  netherific aka nourished nether
-    implementation fg.deobf("curse.maven:netherific-479296:4718299")
-
-    //alloyed
-    implementation fg.deobf("curse.maven:create-alloyed-564792:7602388")
-
-    //deeper darker
-    implementation fg.deobf("curse.maven:deeperdarker-659011:5906086")
-
-    //twilight forest
-    implementation fg.deobf("curse.maven:the-twilight-forest-227639:5468648")
-
-    //terramity
-    implementation fg.deobf("curse.maven:patchouli-306770:7731017")
-    implementation fg.deobf("curse.maven:terramity-1084134:6054971")
-
-    //aquaculture
-    implementation fg.deobf("curse.maven:aquaculture-60028:7331172")
-
-    //TFMG
-    //create version conflict. We can still add support, however.
-    //implementation fg.deobf("curse.maven:create-industry-693815:7344584")
-
-    //darker depths
-    //implementation fg.deobf("curse.maven:darker-depths-460681:7716706")
-
-    //betternether
-    //their datagen events crash D:
-    //implementation fg.deobf("curse.maven:bclib-forge-1435106:7800921")
-    //implementation fg.deobf("curse.maven:wunderlib-forge-1435097:7486522")
-    //implementation fg.deobf("curse.maven:betternether-forge-1436171:7713601")
-
-    //betterend
-    //implementation fg.deobf("curse.maven:betterend-forge-1435127:7800936")
-
-    //curse maven is being a shithead?
-    //create dreams and desires
-    //implementation fg.deobf("curse.maven:create-dreams-desires-864781:5468371")
-
-    //netherlurgy
-    //implementation fg.deobf("curse.maven:nethelurgy-1285898:7794331")
-
-    //enderlurgy
-    //implementation fg.deobf("curse.maven:endelurgy-1262008:7681028")
-
-    //undergarden
-    implementation fg.deobf("curse.maven:the-undergarden-379849:5182632")
-
-    //twigs
-    implementation fg.deobf("curse.maven:twigs-496913:4998195")
-
-    //vanilla backport
-    //crash on dev env. :(
-    //implementation fg.deobf("curse.maven:platform-997634:7830508")
-    //implementation fg.deobf("curse.maven:vanillabackport-417430:7830642")
-
-    //more critters
-    implementation fg.deobf("curse.maven:more-critters-1322511:7589580")
-
-    //soulful nether
-    implementation fg.deobf("curse.maven:elysium-api-1158628:6589093")
-    implementation fg.deobf("curse.maven:soulful-nether-1146098:7858446")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

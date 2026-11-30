@@ -51,9 +51,10 @@ public class CCCompat
         MinecraftForge.EVENT_BUS.register(this);
 
         if (PlatHelper.getPhysicalSide().isClient()) {
-            CCCompatDynamicResources.init_client();
+            CCCompatDynamicResources.ClientAssetsGenerator.INSTANCE.register();
         }
-        CCCompatDynamicResources.init_server();
+        //CCCompatDynamicResources.init_server();
+        CCCompatDynamicResources.ServerDataGenerator.INSTANCE.register();
 
         // Register the subregistry helper
         REGISTRY_HELPER.register(bus);
@@ -61,7 +62,6 @@ public class CCCompat
 
     private void commonSetup(final FMLCommonSetupEvent event)
     {
-
     }
 
     public static int getIngotCount(BlockState state) {

@@ -7,6 +7,7 @@ import com.teamabnormals.caverns_and_chasms.common.block.IngotBlock;
 import com.teamabnormals.caverns_and_chasms.common.block.IngotLayer;
 import com.teamabnormals.caverns_and_chasms.core.other.tags.CCItemTags;
 import net.atoba_azul.cc_compat.common.block.CompatIngotBlock;
+import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.mehvahdjukaar.moonlight.api.resources.RPUtils;
 import net.mehvahdjukaar.moonlight.api.resources.ResType;
 import net.mehvahdjukaar.moonlight.api.resources.SimpleTagBuilder;
@@ -14,12 +15,13 @@ import net.mehvahdjukaar.moonlight.api.resources.StaticResource;
 import net.mehvahdjukaar.moonlight.api.resources.pack.*;
 import net.mehvahdjukaar.moonlight.api.resources.textures.TextureImage;
 import net.mehvahdjukaar.moonlight.core.Moonlight;
+import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -44,18 +46,10 @@ import static net.atoba_azul.cc_compat.CCCompat.MOD_ID;
 import static net.atoba_azul.cc_compat.registries.CompatBlocks.ALL_INGOT_BLOCKS;
 
 public class CCCompatDynamicResources {
-    // call during mod init
-    public static void init_client() {
-        ClientAssetsGenerator generator = new ClientAssetsGenerator();
-        generator.register();
-    }
-
-    public static void init_server() {
-        ServerDataGenerator.INSTANCE.register();
-    }
-
     public static class ClientAssetsGenerator extends DynClientResourcesGenerator {
-        protected ClientAssetsGenerator() {
+        public static final ClientAssetsGenerator INSTANCE = new ClientAssetsGenerator();
+
+        public ClientAssetsGenerator() {
             super(new DynamicTexturePack(new ResourceLocation(MOD_ID, "generated_resources"), Pack.Position.TOP, false, false));
         }
 
@@ -66,6 +60,7 @@ public class CCCompatDynamicResources {
                 throw new RuntimeException(e);
             }
         }
+
 
         @Override
         public void regenerateDynamicAssets(Consumer<ResourceGenTask> executor) {
@@ -129,36 +124,39 @@ public class CCCompatDynamicResources {
 
     public static class ServerDataGenerator extends DynServerResourcesGenerator {
         public static final ServerDataGenerator INSTANCE = new ServerDataGenerator();
+        private static final SimpleTagBuilder MINEABLE_PICKAXE_TAG = SimpleTagBuilder.of(BlockTags.MINEABLE_WITH_PICKAXE.location());
+        private static final SimpleTagBuilder HIDDEN_TAG = SimpleTagBuilder.of(ResourceLocation.parse("c:hidden_from_recipe_viewers")); //for EMI
+        private static final SimpleTagBuilder PLACEABLE_TAG = SimpleTagBuilder.of(CCItemTags.PLACEABLE_ITEMS);
 
         public ServerDataGenerator() {
             super(new DynamicDataPack(new ResourceLocation(MOD_ID, "generated_datapack")));
+            this.dynamicPack.setGenerateDebugResources(PlatHelper.isDev() || CommonConfigs.General.DEBUG_RESOURCES.get());
+            this.dynamicPack.addNamespaces("cc_compat", "c", "caverns_and_chasms", "minecraft");
         }
 
         @Override
         public void regenerateDynamicAssets(Consumer<ResourceGenTask> executor) {
             executor.accept((manager, sink) -> {
-                SimpleTagBuilder pickaxeTagBuilder = SimpleTagBuilder.of(BlockTags.MINEABLE_WITH_PICKAXE.location());
-                SimpleTagBuilder hiddenTagBuilder = SimpleTagBuilder.of(ResourceLocation.parse("c:hidden_from_recipe_viewers"));
-                SimpleTagBuilder placeable = SimpleTagBuilder.of(CCItemTags.PLACEABLE_ITEMS);
-
                 ALL_INGOT_BLOCKS.forEach(block -> {
                     CompatIngotBlock ingotBlock = (CompatIngotBlock) block.get();
-                    Item ingot = ForgeRegistries.ITEMS.getValue(ingotBlock.getItemResourceLocation());
+
+                    MINEABLE_PICKAXE_TAG.add(block.getId());
+                    HIDDEN_TAG.add(block.getId().withSuffix("_placed"));
 
                     if (ForgeRegistries.ITEMS.containsKey(ingotBlock.getItemResourceLocation())) {
+                        PLACEABLE_TAG.add(ingotBlock.getItemResourceLocation());
+
+                        Item ingot = ForgeRegistries.ITEMS.getValue(ingotBlock.getItemResourceLocation());
+
                         LootTable.Builder table = LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ingot).apply(List.of(1, 2, 3), i -> SetItemCountFunction.setCount(ConstantValue.exactly(i * 2)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(IngotBlock.LAYERS, i))))).when(ExplosionCondition.survivesExplosion()).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(IngotBlock.LAYERS, 0)).invert())).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ingot).apply(List.of(IngotLayer.BOTH), layer -> SetItemCountFunction.setCount(ConstantValue.exactly(2)).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(IngotBlock.TOP_INGOT, layer))))).when(ExplosionCondition.survivesExplosion()));
 
                         sink.addLootTable(block.get(), table);
-
-                        pickaxeTagBuilder.add(block.getId());
-                        hiddenTagBuilder.add(block.getId());
-                        placeable.add(ingotBlock.getItemResourceLocation());
                     }
                 });
 
-                sink.addTag(pickaxeTagBuilder, BlockTags.MINEABLE_WITH_PICKAXE.registry());
-                sink.addTag(hiddenTagBuilder, ItemTags.create(ResourceLocation.parse("c:hidden_from_recipe_viewers")).registry());
-                sink.addTag(placeable, CCItemTags.PLACEABLE_ITEMS.registry());
+                sink.addTag(MINEABLE_PICKAXE_TAG, Registries.BLOCK);
+                sink.addTag(HIDDEN_TAG, Registries.ITEM);
+                sink.addTag(PLACEABLE_TAG, Registries.ITEM);
             });
         }
 
