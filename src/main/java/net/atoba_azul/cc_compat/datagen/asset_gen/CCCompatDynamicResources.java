@@ -15,7 +15,6 @@ import net.mehvahdjukaar.moonlight.api.resources.StaticResource;
 import net.mehvahdjukaar.moonlight.api.resources.pack.*;
 import net.mehvahdjukaar.moonlight.api.resources.textures.TextureImage;
 import net.mehvahdjukaar.moonlight.core.Moonlight;
-import net.mehvahdjukaar.supplementaries.configs.CommonConfigs;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -130,7 +129,6 @@ public class CCCompatDynamicResources {
 
         public ServerDataGenerator() {
             super(new DynamicDataPack(new ResourceLocation(MOD_ID, "generated_datapack")));
-            this.dynamicPack.setGenerateDebugResources(PlatHelper.isDev() || CommonConfigs.General.DEBUG_RESOURCES.get());
             this.dynamicPack.addNamespaces("cc_compat", "c", "caverns_and_chasms", "minecraft");
         }
 
