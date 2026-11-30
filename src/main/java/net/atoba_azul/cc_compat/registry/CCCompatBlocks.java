@@ -384,14 +384,17 @@ public class CCCompatBlocks {
             ingotBlock("unusualend:pearlescent_ingot", "unusualend:pearlescent_block"),
 
             //TO's
-            ingotBlock("travel_optics:tectonic_ingot"),
-            ingotBlock("travel_optics:abyssal_spellweave_ingot"),
-            ingotBlock("travel_optics:pyro_spellweave_ingot"),
-            ingotBlock("travel_optics:verdant_spellweave_ingot"),
-            ingotBlock("travel_optics:void_spellweave_ingot"),
+            ingotBlock("traveloptics:tectonic_ingot"),
+            ingotBlock("traveloptics:abyssal_spellweave_ingot"),
+            ingotBlock("traveloptics:pyro_spellweave_ingot"),
+            ingotBlock("traveloptics:verdant_spellweave_ingot"),
+            ingotBlock("traveloptics:void_spellweave_ingot"),
 
             //piglin ruins
-            ingotBlock("piglin_ruins:ashen_brick", "piglin_ruins:ashen_bricks")
+            ingotBlock("piglin_ruins:ashen_brick", "piglin_ruins:ashen_bricks"),
+
+            //JNED
+            ingotBlock("jadensnetherexpansiondelight:ecto_ingot")
     );
 
 
