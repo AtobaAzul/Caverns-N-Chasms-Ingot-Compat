@@ -186,9 +186,6 @@ public class CCCompatBlocks {
             ingotBlock("nethelurgy:tungsten_ingot", "nethelurgy:tungsten_block"),
             ingotBlock("nethelurgy:red_nether_brick", "minecraft:red_nether_bricks"),
 
-            //vanilla backport
-            ingotBlock("minecraft:resin_brick", "minecraft:resin_bricks"),
-
             //betterend
             ingotBlock("betterend:aeternium_ingot", "betterend:aeternium_block"),
             ingotBlock("betterend:thallasium_ingot", "betterend:thallasium_block"),
