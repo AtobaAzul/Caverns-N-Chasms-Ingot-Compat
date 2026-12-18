@@ -413,7 +413,81 @@ public class CompatBlocks {
             ingotBlock("piglin_ruins:ashen_brick", "piglin_ruins:ashen_bricks"),
 
             //JNED
-            ingotBlock("jadensnetherexpansiondelight:ecto_ingot")
+            ingotBlock("jadensnetherexpansiondelight:ecto_ingot"),
+
+            //titanium
+            ingotBlock("titanium:titanium_ingot", "titanium:titanium_block"),
+
+            //bronze&tin
+            ingotBlock("harmonium:tin_ingot", "harmonium:tin_block"),
+            ingotBlock("harmonium:bronze_ingot", "harmonium:bronze_block"),
+
+            //mythicupgrades
+            ingotBlock("mythicupgrades:aquamarine_ingot", "mythicupgrades:aquamarine_block"),
+            ingotBlock("mythicupgrades:citrine_ingot", "mythicupgrades:citrine_block"),
+            ingotBlock("mythicupgrades:topaz_ingot", "mythicupgrades:topaz_block"),
+            ingotBlock("mythicupgrades:peridot_ingot", "mythicupgrades:peridot_block"),
+            ingotBlock("mythicupgrades:ruby_ingot", "mythicupgrades:ruby_block"),
+            ingotBlock("mythicupgrades:sapphire_ingot", "mythicupgrades:sapphire_block"),
+            ingotBlock("mythicupgrades:jade_ingot", "mythicupgrades:jade_block"),
+            ingotBlock("mythicupgrades:ametrine_ingot", "mythicupgrades:ametrine_block"),
+            ingotBlock("mythicupgrades:necoium_ingot", "mythicupgrades:necoium_block"),
+
+            //modest mining
+            ingotBlock("modestmining:aluminium_ingot", "modestmining:aluminium_block"),
+            ingotBlock("modestmining:rose_gold_ingot", "modestmining:rose_gold_block"),
+            ingotBlock("modestmining:prismarite_ingot", "modestmining:prismarite_block"),
+            ingotBlock("modestmining:valkyrium_ingot", "modestmining:valkyrium_block"),
+            ingotBlock("modestmining:lead_ingot", "modestmining:lead_block"),
+            ingotBlock("modestmining:steel_ingot", "modestmining:steel_block"),
+            ingotBlock("modestmining:electrum_ingot", "modestmining:electrum_block"),
+            ingotBlock("modestmining:bronze_ingot", "modestmining:bronze_block"),
+            ingotBlock("modestmining:silver_ingot", "modestmining:silver_block"),
+
+            //buddy cards
+            ingotBlock("buddycards:buddysteel_ingot", "buddycards:buddysteel_block"),
+            ingotBlock("buddycards:perfect_buddysteel_ingot", "buddycards:perfect_buddysteel_block"),
+            ingotBlock("buddycards:charged_buddysteel_ingot", "buddycards:charged_buddysteel_block"),
+            ingotBlock("buddycards:true_perfect_buddysteel_ingot", "buddycards:true_perfect_buddysteel_block"),
+
+            //armageddon
+            ingotBlock("armageddon_mod:helionite_ingot", "armageddon_mod:helionite_block"),
+            ingotBlock("armageddon_mod:voiderite", "armageddon_mod:voiderite_block"),
+            ingotBlock("armageddon_mod:bloody_ingot", "armageddon_mod:bloody_block"),
+            ingotBlock("armageddon_mod:elvenite_ingot", "armageddon_mod:elvenite_block"),
+            ingotBlock("armageddon_mod:shadowed_ingot"),
+
+            //legendary monsters
+            ingotBlock("legendary_monsters:molten_metal_ingot"),
+            ingotBlock("legendary_monsters:enderitium_ingot", "legendary_monsters:enderitium_block"),
+
+            //enderscape
+            ingotBlock("enderscape:shadoline_ingot", "enderscape:shadoline_block"),
+
+            //dungeons and combat
+            ingotBlock("dungeons_and_combat:bronze_ingot", "dungeons_and_combat:bronze_block"),
+            ingotBlock("dungeons_and_combat:steel_ingot", "dungeons_and_combat:steel_block"),
+            ingotBlock("dungeons_and_combat:silver_ingot", "dungeons_and_combat:silver_block"),
+            ingotBlock("dungeons_and_combat:ebony_ingot", "dungeons_and_combat:ebony_block"),
+            ingotBlock("dungeons_and_combat:blazing_ingot", "dungeons_and_combat:blazing_block"),
+            ingotBlock("dungeons_and_combat:blessed_gold_ingot", "dungeons_and_combat:blessed_gold_block"),
+            ingotBlock("dungeons_and_combat:titanium_ingot", "dungeons_and_combat:titanium_block"),
+            ingotBlock("dungeons_and_combat:crimson_ingot"),
+            ingotBlock("dungeons_and_combat:sandstone_ingot"),
+
+            //saints dragons
+            ingotBlock("saintsdragons:worldroot_ingot", "saintsdragons:worldroot_block"),
+
+            //enigmatic legacy
+            ingotBlock("enigmaticlegacy:evil_ingot"),
+            ingotBlock("enigmaticlegacy:etherium_ingot", "enigmaticlegacy:etherium_block"),
+
+            //immersive weathering
+            ingotBlock("immersive_weathering:stone_brick", "minecraft:stone_bricks"),
+            ingotBlock("immersive_weathering:deepslate_brick", "minecraft:deepslate_bricks"),
+            ingotBlock("immersive_weathering:prismarine_brick", "minecraft:prismarine_bricks"),
+            ingotBlock("immersive_weathering:blackstone_brick", "minecraft:polished_blackstone_bricks"),
+            ingotBlock("immersive_weathering:end_stone_brick", "minecraft:end_stone_bricks")
     );
 
 
